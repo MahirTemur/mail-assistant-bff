@@ -1,0 +1,11 @@
+# Yerel geliştirme: Kerberos, AD ve Exchange olmadan çalışır. Canlıda KULLANMAYIN.
+spring:
+  datasource:
+    url: jdbc:h2:mem:audit
+app:
+  wia:
+    enabled: false
+  backend:
+    api-key: ${BACKEND_API_KEY:dev-internal-key}
+  cors:
+    allowed-origins: http://localhost:3000,https://localhost:3000

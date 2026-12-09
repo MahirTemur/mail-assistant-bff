@@ -1,0 +1,37 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    # Varsayılan gömülü H2'dir. Canlıda kurumsal veritabanının URL'ini ve sürücüsünü kullanın.
+    url: ${AUDIT_DB_URL:jdbc:h2:file:./data/audit}
+    username: ${AUDIT_DB_USER:sa}
+    password: ${AUDIT_DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+
+app:
+  exchange:
+    # Token'daki amurl yalnızca bu host'ları gösterebilir. Örn: mail.sirket.local
+    allowed-metadata-hosts: ${EXCHANGE_METADATA_HOSTS:}
+    # Token'daki aud bu öneklerden biriyle başlamalı. Örn: https://mail-assistant.sirket.local/
+    allowed-audience-prefixes: ${ADDIN_URL_PREFIXES:}
+    clock-skew-seconds: 300
+  wia:
+    enabled: ${WIA_ENABLED:true}
+    service-principal: ${WIA_SERVICE_PRINCIPAL:}      # HTTP/bff.sirket.local@SIRKET.LOCAL
+    keytab-location: ${WIA_KEYTAB:}                   # /etc/mail-assistant/bff.keytab
+  ad:
+    url: ${AD_URL:}                                   # ldaps://dc01.sirket.local:636
+    base: ${AD_BASE:}                                 # DC=sirket,DC=local
+    user-dn: ${AD_BIND_DN:}
+    password: ${AD_BIND_PASSWORD:}
+    sicil-attribute: ${AD_SICIL_ATTRIBUTE:employeeID}
+    required-group-dn: ${AD_REQUIRED_GROUP_DN:}
+  backend:
+    base-url: ${BACKEND_URL:http://localhost:8082}
+    api-key: ${BACKEND_API_KEY:}
+  cors:
+    allowed-origins: ${UI_ORIGINS:}                   # https://mail-assistant.sirket.local
