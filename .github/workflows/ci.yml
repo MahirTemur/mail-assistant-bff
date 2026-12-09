@@ -26,7 +26,19 @@ jobs:
           java-version: "17"
           cache: maven
       - name: Derle ve test et
-        run: mvn -B -ntp verify
+        run: |
+          set -o pipefail
+          mvn -B -ntp verify 2>&1 | tee build.log
+      - name: Hata özeti
+        # Hata satırlarını çalıştırmanın Summary sayfasına yazar.
+        if: failure()
+        run: |
+          {
+            echo '### Maven hata çıktısı'
+            echo '```'
+            grep -E '\[ERROR\]|FAILURE|Tests run:.*(Failures: [1-9]|Errors: [1-9])' build.log | head -80 || echo 'build.log içinde hata satırı bulunamadı'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Test raporlarını yükle
         if: always()
         uses: actions/upload-artifact@v4
